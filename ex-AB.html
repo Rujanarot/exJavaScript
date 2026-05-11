@@ -2,13 +2,13 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>คำนวณพื้นที่ห้อง</title>
 
   <style>
     *{
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
     }
 
     body{
@@ -24,7 +24,7 @@
     .container{
       width:100%;
       max-width:420px;
-      background:white;
+      background:#fff;
       padding:20px;
       border-radius:16px;
       box-shadow:0 4px 10px rgba(0,0,0,0.1);
@@ -32,21 +32,19 @@
 
     h1{
       text-align:center;
-      font-size:24px;
-      margin-bottom:20px;
       color:#333;
+      margin-bottom:20px;
     }
 
     .room{
-      margin-bottom:24px;
-      padding:16px;
       border:1px solid #ddd;
       border-radius:12px;
+      padding:16px;
+      margin-bottom:20px;
     }
 
     .room h2{
       margin-top:0;
-      font-size:20px;
       color:#444;
     }
 
@@ -55,6 +53,13 @@
       margin-top:10px;
       margin-bottom:6px;
       font-size:14px;
+      font-weight:bold;
+    }
+
+    .note{
+      font-size:12px;
+      color:#666;
+      margin-bottom:8px;
     }
 
     input{
@@ -74,7 +79,6 @@
       color:white;
       font-size:18px;
       cursor:pointer;
-      margin-top:10px;
     }
 
     button:hover{
@@ -82,13 +86,13 @@
     }
 
     .result{
-      margin-top:12px;
+      margin-top:14px;
       font-size:18px;
       font-weight:bold;
       color:#111;
     }
 
-    @media (min-width:768px){
+    @media(min-width:768px){
       .container{
         max-width:700px;
       }
@@ -104,9 +108,11 @@
     }
   </style>
 </head>
+
 <body>
 
   <div class="container">
+
     <h1>คำนวณพื้นที่ห้อง</h1>
 
     <div class="rooms">
@@ -115,14 +121,16 @@
       <div class="room">
         <h2>ห้อง A</h2>
 
-        <label>ความกว้าง</label>
-        <input type="number" id="widthA" placeholder="กรอกความกว้าง">
+        <label>ความกว้าง (เมตร)</label>
+        <div class="note">กรุณาใส่เฉพาะตัวเลข</div>
+        <input type="number" id="widthA" placeholder="เช่น 5">
 
-        <label>ความสูง</label>
-        <input type="number" id="heightA" placeholder="กรอกความสูง">
+        <label>ความยาว (เมตร)</label>
+        <div class="note">กรุณาใส่เฉพาะตัวเลข</div>
+        <input type="number" id="heightA" placeholder="เช่น 4">
 
         <div class="result" id="resultA">
-          พื้นที่ห้อง A = 0
+          พื้นที่ห้อง A = 0 ตารางเมตร
         </div>
       </div>
 
@@ -130,14 +138,16 @@
       <div class="room">
         <h2>ห้อง B</h2>
 
-        <label>ความกว้าง</label>
-        <input type="number" id="widthB" placeholder="กรอกความกว้าง">
+        <label>ความกว้าง (เมตร)</label>
+        <div class="note">กรุณาใส่เฉพาะตัวเลข</div>
+        <input type="number" id="widthB" placeholder="เช่น 10">
 
-        <label>ความสูง</label>
-        <input type="number" id="heightB" placeholder="กรอกความสูง">
+        <label>ความยาว (เมตร)</label>
+        <div class="note">กรุณาใส่เฉพาะตัวเลข</div>
+        <input type="number" id="heightB" placeholder="เช่น 10">
 
         <div class="result" id="resultB">
-          พื้นที่ห้อง B = 0
+          พื้นที่ห้อง B = 0 ตารางเมตร
         </div>
       </div>
 
@@ -146,22 +156,24 @@
     <button onclick="calculateRooms()">
       คำนวณพื้นที่
     </button>
+
   </div>
 
   <script>
+
     // ฟังก์ชันคำนวณพื้นที่
-    function calculateArea(width, height) {
+    function calculateArea(width, height){
       return width * height;
     }
 
-    // ฟังก์ชันคำนวณห้อง A และ B
-    function calculateRooms() {
+    // ฟังก์ชันคำนวณห้อง
+    function calculateRooms(){
 
-      // ห้อง A
+      // รับค่าห้อง A
       let widthA = Number(document.getElementById("widthA").value);
       let heightA = Number(document.getElementById("heightA").value);
 
-      // ห้อง B
+      // รับค่าห้อง B
       let widthB = Number(document.getElementById("widthB").value);
       let heightB = Number(document.getElementById("heightB").value);
 
@@ -169,13 +181,14 @@
       let roomA = calculateArea(widthA, heightA);
       let roomB = calculateArea(widthB, heightB);
 
-      // แสดงผลบนเว็บไซต์
+      // แสดงผล
       document.getElementById("resultA").innerHTML =
         "พื้นที่ห้อง A = " + roomA + " ตารางเมตร";
 
       document.getElementById("resultB").innerHTML =
         "พื้นที่ห้อง B = " + roomB + " ตารางเมตร";
     }
+
   </script>
 
 </body>
